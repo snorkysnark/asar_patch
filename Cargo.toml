@@ -1,0 +1,9 @@
+[package]
+name = "asar_patch"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.101"
+asar = "0.3.0"
+walkdir = "2.5.0"
