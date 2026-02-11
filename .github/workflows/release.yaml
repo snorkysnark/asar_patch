@@ -33,6 +33,13 @@ jobs:
         with:
           target: ${{ matrix.target }}
 
+      - name: Install Wayland development libraries
+        if: ${{ matrix.os == 'ubuntu-latest' }}
+        uses: awalsh128/cache-apt-pkgs-action@latest
+        with:
+          packages: libwayland-dev libxkbcommon-dev
+          version: 1.0
+
       - name: Build
         run: cargo build --release --target ${{ matrix.target }}
 
