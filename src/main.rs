@@ -23,15 +23,22 @@ fn main() -> Result<()> {
         }
     }
 
-    println!("Please select the app.asar file");
-    let mut dialog = FileDialog::new()
-        .set_title("Select app.asar")
-        .add_filter("asar", &["asar"]);
-    if let Ok(pwd) = env::current_dir() {
-        dialog = dialog.set_directory(pwd);
-    }
+    let args: Vec<String> = env::args().collect();
+    let asar_path = if args.len() >= 1 {
+        Some(PathBuf::from(&args[1]))
+    } else {
+        println!("Please select the app.asar file");
+        let mut dialog = FileDialog::new()
+            .set_title("Select app.asar")
+            .add_filter("asar", &["asar"]);
+        if let Ok(pwd) = env::current_dir() {
+            dialog = dialog.set_directory(pwd);
+        }
 
-    if let Some(asar_path) = dialog.pick_file() {
+        dialog.pick_file()
+    };
+
+    if let Some(asar_path) = asar_path {
         let asar_bytes = fs::read(&asar_path)?;
         let asar_original = AsarReader::new(&asar_bytes, None)?;
 
