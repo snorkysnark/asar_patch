@@ -24,7 +24,7 @@ fn main() -> Result<()> {
     }
 
     let args: Vec<String> = env::args().collect();
-    let asar_path = if args.len() >= 1 {
+    let asar_path = if args.len() >= 2 {
         Some(PathBuf::from(&args[1]))
     } else {
         println!("Please select the app.asar file");
